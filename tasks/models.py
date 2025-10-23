@@ -1,6 +1,4 @@
 from django.db import models
-
-from django.db import models
 from django.conf import settings
 
 class Category(models.Model):
@@ -18,7 +16,7 @@ class Task(models.Model):
         HIGH = 3, "High"
         CRITICAL = 4, "Critical"
 
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tasks")
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tasks")  # Powiązanie z użytkownikiem
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     category = models.ForeignKey(Category, null=True, blank=True, on_delete=models.SET_NULL, related_name="tasks")
@@ -34,4 +32,3 @@ class Task(models.Model):
 
     def __str__(self):
         return self.title
-

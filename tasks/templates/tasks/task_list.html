@@ -1,10 +1,33 @@
 {% extends 'base_generic.html' %}
 
 {% block content %}
-  <h1>Your Tasks</h1>
-  <ul>
-    {% for task in object_list %}
-      <li>{{ task.title }} - {{ task.due_date }}</li>
-    {% endfor %}
-  </ul>
+  <!-- Witaj w managerze zadań -->
+  <h1>Witaj w swoim managerze zadań</h1>
+
+  {% if user.is_authenticated %}
+    <!-- Lista zadań (tylko dla zalogowanych) -->
+    <h2>Twoje Zadania</h2>
+
+    <ul class="mt-4">
+      {% for task in object_list %}
+        <li class="border-b py-2 flex justify-between">
+          <span>{{ task.title }} - {{ task.due_date }}</span>
+          <!-- Przykładowe linki do edycji i usuwania zadania -->
+          <div>
+            <a href="{% url 'task_edit' task.id %}" class="text-yellow-500 hover:text-yellow-600">Edytuj</a> |
+            <a href="{% url 'task_delete' task.id %}" class="text-red-500 hover:text-red-600">Usuń</a>
+          </div>
+        </li>
+      {% empty %}
+        <li>Nie masz żadnych zadań.</li>
+      {% endfor %}
+    </ul>
+
+    <!-- Przycisk "Dodaj Zadanie" na dole strony -->
+    <div class="mt-8">
+      <a href="{% url 'task_add' %}" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Dodaj Zadanie</a>
+    </div>
+  {% else %}
+    <p>Musisz się zalogować, aby zobaczyć swoje zadania.</p>
+  {% endif %}
 {% endblock %}
